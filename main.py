@@ -25,9 +25,38 @@ class Student:
             all_grades.extend(course_grades)
         return sum(all_grades) / len(all_grades) if all_grades else 0
 
+    def __lt__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() < other.get_average_grade()
+        return NotImplemented
+
+    def __le__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() <= other.get_average_grade()
+        return NotImplemented
+
+    def __gt__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() > other.get_average_grade()
+        return NotImplemented
+
+    def __ge__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() >= other.get_average_grade()
+        return NotImplemented
+
+    def __eq__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() == other.get_average_grade()
+        return NotImplemented
+
+    def __ne__(self, other):
+        if isinstance(other, Student):
+            return self.get_average_grade() != other.get_average_grade()
+        return NotImplemented
+
     def __str__(self):
-            return f'''
-Имя: {self.name} 
+            return f'''Имя: {self.name} 
 Фамилия: {self.second_name}
 Средняя оценка за домашнее задание: {self.get_average_grade()} 
 Курсы в процессе изучения: {self.courses_in_progress}
@@ -42,8 +71,7 @@ class Mentor:
         self.courses_attached = []
 
     def __str__(self):
-        return f'''
-Имя: {self.name} 
+        return f'''Имя: {self.name} 
 Фамилия: {self.surname}'''
 
 
@@ -89,8 +117,7 @@ class Lecturer(Mentor):
         return NotImplemented
 
     def __str__(self):
-        return f'''
-Имя: {self.name} 
+        return f'''Имя: {self.name} 
 Фамилия: {self.surname}
 Средняя оценка за лекции: {self.get_average_grade()}'''
 
@@ -155,7 +182,7 @@ print(student.rate_lecture(lecturer, 'Python', 10))
 print(student.rate_lecture(lecturer2, 'Python', 9))
 print(student.rate_lecture(lecturer, 'Python', 10))
 print(student.rate_lecture(lecturer, 'Java', 8))
-print(student.rate_lecture(lecturer, 'С++', 8))
+print(student.rate_lecture(lecturer, 'C++', 8))
 print(student.rate_lecture(reviewer, 'Python', 8))
 print(reviewer.rate_hw(student, "Python", 9))
 print(reviewer.rate_hw(student2, "Python", 7))
@@ -164,9 +191,11 @@ print(lecturer.grades)
 print(reviewer)
 print(lecturer)
 print(lecturer2)
-print(lecturer > lecturer2)
 print(student)
 print(student2)
-print()
 print(get_average_grade_for_course_students(students, 'Python'))
 print(get_average_grade_for_course_lectors(lectors, 'Python'))
+print(student.get_average_grade())
+print(student2.get_average_grade())
+print(lecturer > lecturer2)
+print(student > student2)
